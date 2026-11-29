@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감성 책갈피 제작기 · 하이에듀(HiEdu)</title>
+<meta name="description" content="책 제목과 마음에 남은 한 문장으로 나만의 감성 책갈피를 만들고, 고해상도 PNG로 저장하세요. 하이에듀(HiEdu) 감성 책갈피 제작기.">
+<meta name="theme-color" content="#1F6F5C">
+<meta property="og:title" content="감성 책갈피 제작기 · 하이에듀(HiEdu)">
+<meta property="og:description" content="책 제목과 마음에 남은 한 문장으로 세상에 하나뿐인 책갈피를 만들어 보세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6F5C'/%3E%3Cpath d='M20 12h24v42l-12-8-12 8z' fill='%23F6EFE4'/%3E%3Cpath d='M26 24h12M26 32h12' stroke='%231F6F5C' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ────────────────────────────────────────────────
+     0. 기본값
+     ──────────────────────────────────────────────── */
+  :root{
+    --paper:#F6F0E5;
+    --paper-2:#EDE2D0;
+    --card:#FFFDF9;
+    --line:#E4D8C6;
+    --line-soft:#EFE6D8;
+    --ink:#332B21;
+    --ink-soft:#7B7062;
+    --green:#1F6F5C;
+    --green-dark:#155244;
+    --green-soft:#E9F4EF;
+    --gold:#B8935A;
+    --gold-soft:#F4E9D5;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(90,72,45,.09);
+    --shadow-soft:0 4px 14px rgba(90,72,45,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(1100px 560px at 8% -12%, #FFFBF3 0%, rgba(255,251,243,0) 62%),
+      radial-gradient(900px 520px at 100% 0%, #F3FBF7 0%, rgba(243,251,247,0) 58%),
+      linear-gradient(165deg, var(--paper) 0%, var(--paper-2) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Nanum Gothic", sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    min-height:100vh;
+  }
+  .wrap{max-width:1170px;margin:0 auto;padding:30px 22px 46px}
+
+  /* ────────────────────────────────────────────────
+     1. 머리말
+     ──────────────────────────────────────────────── */
+  header.top{margin-bottom:24px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green-soft);color:var(--green-dark);
+    border:1px solid #CFE7DE;border-radius:999px;
+    padding:6px 14px;font-size:12.5px;font-weight:700;letter-spacing:.2px;
+    box-shadow:0 1px 0 #fff inset;
+  }
+  h1{
+    margin:14px 0 7px;
+    font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyeongjo","Batang",serif;
+    font-size:clamp(24px, 3.5vw, 33px);
+    line-height:1.28;
+    letter-spacing:-.6px;
+    font-weight:800;
+  }
+  .sub{margin:0;color:var(--ink-soft);font-size:14.5px;max-width:640px}
+
+  /* ────────────────────────────────────────────────
+     2. 레이아웃 — PC 2단 / 모바일 1단
+     ──────────────────────────────────────────────── */
+  .app{
+    display:grid;
+    grid-template-columns:minmax(330px, 372px) minmax(0, 1fr);
+    gap:26px;
+    align-items:start;
+  }
+
+  /* ────────────────────────────────────────────────
+     3. 입력 패널
+     ──────────────────────────────────────────────── */
+  .panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:17px 17px 18px;
+    box-shadow:var(--shadow-soft);
+  }
+  .card h2{
+    display:flex;align-items:center;gap:8px;
+    margin:0 0 13px;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:1.6px;
+    color:var(--green-dark);
+  }
+  .card h2::before{
+    content:"";width:3px;height:12px;border-radius:2px;
+    background:linear-gradient(180deg, var(--gold), #DCC08A);
+  }
+  label.fld{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:0 0 6px;letter-spacing:.2px}
+  .fld + .fld{margin-top:12px}
+  input[type="text"], input[type="date"], textarea{
+    width:100%;
+    font:inherit;
+    font-size:15px;
+    color:var(--ink);
+    background:#FFFDF9;
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:10px 12px;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+    -webkit-appearance:none;appearance:none;
+  }
+  textarea{resize:vertical;min-height:100px;line-height:1.65}
+  input:focus, textarea:focus{
+    border-color:#8CC9B4;
+    box-shadow:0 0 0 3px rgba(31,111,92,.12);
+    background:#fff;
+  }
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .hint{margin:8px 0 0;font-size:12px;color:#9C9184}
+  .hint b{color:var(--green);font-weight:800}
+
+  /* 테마 선택 */
+  .themes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .theme{
+    display:flex;align-items:center;gap:9px;
+    font:inherit;font-size:13px;font-weight:700;color:var(--ink);
+    background:#FFFDF9;border:1px solid var(--line);border-radius:12px;
+    padding:9px 10px;cursor:pointer;text-align:left;
+    transition:border-color .15s, box-shadow .15s, transform .1s, background .15s;
+  }
+  .theme:hover{border-color:#C9BBA5;transform:translateY(-1px)}
+  .theme[aria-pressed="true"]{
+    border-color:var(--green);
+    box-shadow:0 0 0 2.5px rgba(31,111,92,.14);
+    background:#F8FCFA;
+  }
+  .sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.10);flex:0 0 auto;box-shadow:0 1px 2px rgba(0,0,0,.06) inset}
+  .sw-cream{background:linear-gradient(140deg,#FDF8EE,#EBDCC2)}
+  .sw-mint{background:linear-gradient(140deg,#F2FFFA,#BEEBDC)}
+  .sw-night{background:linear-gradient(140deg,#28345C,#0D1428)}
+  .sw-blossom{background:linear-gradient(140deg,#FFF6F9,#F6C9D7)}
+
+  /* 글씨체 선택 */
+  .fonts{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;
+    background:#F2EBE0;border:1px solid var(--line);border-radius:12px;padding:3px}
+  .fonts button{
+    font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-soft);
+    background:transparent;border:0;border-radius:9px;padding:8px 6px;cursor:pointer;
+    transition:background .15s, color .15s, box-shadow .15s;
+  }
+  .fonts button[aria-pressed="true"]{background:#fff;color:var(--green-dark);box-shadow:0 2px 6px rgba(90,72,45,.13)}
+  .fonts button[data-font="serif"]{font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyeongjo","Batang",serif}
+  .fonts button[data-font="sans"]{font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+
+  /* 도장 */
+  .switch{display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;user-select:none}
+  .switch input{
+    -webkit-appearance:none;appearance:none;
+    width:42px;height:24px;border-radius:999px;background:#DCD2C2;
+    position:relative;cursor:pointer;transition:background .18s;flex:0 0 auto;margin:0;
+  }
+  .switch input::after{
+    content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .18s;
+  }
+  .switch input:checked{background:var(--green)}
+  .switch input:checked::after{transform:translateX(18px)}
+  .switch span{font-size:13.5px;font-weight:700;color:var(--ink)}
+  #stampText:disabled{opacity:.45;background:#F6F1E8}
+
+  /* 버튼 */
+  .actions{display:flex;flex-direction:column;gap:9px}
+  .btn{
+    font:inherit;font-size:15px;font-weight:800;letter-spacing:.2px;
+    border-radius:13px;padding:14px 16px;cursor:pointer;border:1px solid transparent;
+    transition:transform .1s, background .15s, box-shadow .15s, border-color .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .primary{
+    background:linear-gradient(180deg,#247D68 0%, var(--green) 55%, #1B6453 100%);
+    color:#fff;
+    box-shadow:0 8px 18px rgba(31,111,92,.26), 0 1px 0 rgba(255,255,255,.22) inset;
+  }
+  .primary:hover{background:var(--green-dark)}
+  .ghost{
+    background:#FFFDF9;color:var(--green-dark);border-color:#CFE0D7;font-weight:700;font-size:14px;
+  }
+  .ghost:hover{background:var(--green-soft);border-color:#BBD8CD}
+  .tip{margin:0 4px;font-size:12px;line-height:1.7;color:#9C9184}
+  .linkish{
+    font:inherit;font-size:12px;font-weight:700;color:#9C9184;background:none;border:0;
+    padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+    text-decoration-color:#CFC3B0;
+  }
+  .linkish:hover{color:var(--green)}
+
+  /* 저장 알림 */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%, 16px);
+    background:#2C4A3F;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.2px;
+    padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(30,50,40,.28);
+    opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;z-index:120;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+  /* ────────────────────────────────────────────────
+     4. 미리보기 무대
+     ──────────────────────────────────────────────── */
+  .stage{
+    position:sticky;top:24px;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.32) 0 2px, rgba(255,255,255,0) 2px 9px),
+      radial-gradient(78% 68% at 50% 0%, #FFFDF7 0%, #EFE4D2 100%);
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:26px 18px 26px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:13px;
+    box-shadow:var(--shadow);
+  }
+  canvas#bookmark{
+    display:block;
+    height:clamp(330px, 61vh, 650px);
+    width:auto;
+    max-width:100%;
+    border-radius:5px;
+    background:#fff;
+    box-shadow:0 18px 34px rgba(80,60,35,.22), 0 0 0 1px rgba(255,255,255,.55) inset;
+    cursor:zoom-in;
+  }
+  .stage-tag{
+    align-self:flex-start;
+    font-size:10.5px;font-weight:800;letter-spacing:2px;color:#A79B88;text-transform:uppercase;
+  }
+  .stage-meta{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .stage-info{font-size:12px;font-weight:700;color:#8A7C68;letter-spacing:.2px}
+  .stage-note{font-size:11.5px;color:#A79B88;text-align:center;line-height:1.6}
+  .zoom-btn{
+    font:inherit;font-size:12px;font-weight:700;color:var(--green-dark);
+    background:#FFFDF9;border:1px solid #D8CBB6;border-radius:999px;
+    padding:6px 14px;cursor:pointer;margin-top:2px;
+  }
+  .zoom-btn:hover{background:#fff;border-color:#C4B49A}
+
+  /* ────────────────────────────────────────────────
+     5. 크게 보기
+     ──────────────────────────────────────────────── */
+  .zoom{
+    position:fixed;inset:0;z-index:200;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(28,24,18,.82);
+    padding:24px;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .zoom[hidden]{display:none}
+  .zoom img{
+    max-width:100%;max-height:calc(100vh - 110px);
+    border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);
+    background:#fff;
+  }
+  .zoom-close{
+    position:absolute;top:18px;right:18px;
+    font:inherit;font-size:14px;font-weight:800;color:#fff;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);
+    border-radius:999px;padding:8px 16px;cursor:pointer;
+  }
+
+  /* ────────────────────────────────────────────────
+     6. 바닥글
+     ──────────────────────────────────────────────── */
+  .foot{
+    margin-top:34px;padding-top:18px;
+    border-top:1px solid rgba(160,140,105,.22);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+    font-size:12px;color:#9C9184;letter-spacing:.2px;
+  }
+  .foot strong{color:#7E715F;font-weight:800}
+  .foot a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(160,140,105,.32);padding-bottom:1px}
+  .foot a:hover{color:var(--green-dark);border-color:var(--green)}
+
+  /* ────────────────────────────────────────────────
+     7. 모바일 — 미리보기를 위에 고정, 1단
+     ──────────────────────────────────────────────── */
+  @media (max-width: 900px){
+    .wrap{padding:18px 14px 36px}
+    .app{display:flex;flex-direction:column;gap:16px}
+    .stage{
+      position:sticky;top:0;z-index:20;
+      order:-1;
+      flex-direction:row;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:9px 12px;
+      border-radius:0 0 20px 20px;
+      margin:0 -14px;
+      border-top:0;
+      background:linear-gradient(180deg,#FBF4E7 0%, #F6EEE1 100%);
+      box-shadow:0 8px 18px rgba(90,72,45,.14);
+    }
+    canvas#bookmark{height:min(33vh, 240px)}
+    .stage-tag{display:none}
+    .stage-meta{align-items:flex-start;max-width:150px}
+    .stage-info{font-size:11px}
+    .stage-note{font-size:10.5px;text-align:left}
+    .zoom-btn{margin-top:4px;font-size:11px;padding:5px 11px}
+    .card{padding:15px}
+    input[type="text"], input[type="date"], textarea{font-size:16px}
+  }
+  @media (max-width: 420px){
+    .stage-meta .stage-note{display:none}
+    canvas#bookmark{height:min(31vh, 215px)}
+    .themes{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr}
+    footer.foot{flex-direction:column;align-items:flex-start;gap:4px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="badge">📖 하이에듀(HiEdu) · 나만의 감성 책갈피</span>
+    <h1>감성 책갈피 만들기</h1>
+    <p class="sub">책 제목과 마음에 남은 한 문장을 담아, 세상에 하나뿐인 책갈피를 만들어 보세요.</p>
+  </header>
+
+  <div class="app">
+
+    <!-- ── 왼쪽: 입력 패널 ───────────────────────── -->
+    <div class="panel">
+
+      <section class="card">
+        <h2>책 정보</h2>
+
+        <label class="fld" for="title">책 제목</label>
+        <input id="title" type="text" maxlength="40" value="서시" autocomplete="off" placeholder="책 제목을 적어 주세요">
+
+        <div class="row2">
+          <div>
+            <label class="fld" for="author">지은이</label>
+            <input id="author" type="text" maxlength="24" value="윤동주" autocomplete="off" placeholder="지은이">
+          </div>
+          <div>
+            <label class="fld" for="date">읽은 날짜</label>
+            <input id="date" type="date">
+          </div>
+        </div>
+
+        <div class="fld">
+          <label class="fld" for="quote" style="margin-bottom:6px">기억하고 싶은 한 문장</label>
+          <textarea id="quote" maxlength="220" rows="4">죽는 날까지 하늘을 우러러
+한 점 부끄럼이 없기를.</textarea>
+          <p class="hint"><b id="quoteCount">0</b> / 220자 · 긴 문장은 책갈피 폭에 맞춰 자동으로 줄바꿈됩니다.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>분위기</h2>
+        <div class="themes" role="group" aria-label="배경 테마">
+          <button class="theme" type="button" data-theme="cream" aria-pressed="true">
+            <span class="sw sw-cream" aria-hidden="true"></span>크림 종이
+          </button>
+          <button class="theme" type="button" data-theme="mint" aria-pressed="false">
+            <span class="sw sw-mint" aria-hidden="true"></span>연그린
+          </button>
+          <button class="theme" type="button" data-theme="night" aria-pressed="false">
+            <span class="sw sw-night" aria-hidden="true"></span>밤하늘
+          </button>
+          <button class="theme" type="button" data-theme="blossom" aria-pressed="false">
+            <span class="sw sw-blossom" aria-hidden="true"></span>벚꽃 핑크
+          </button>
+        </div>
+
+        <div class="fonts" role="group" aria-label="글씨체">
+          <button type="button" data-font="serif" aria-pressed="true">명조체</button>
+          <button type="button" data-font="sans" aria-pressed="false">고딕체</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>나만의 도장</h2>
+        <label class="switch">
+          <input id="stampOn" type="checkbox" checked>
+          <span>도장 찍기</span>
+        </label>
+        <input id="stampText" type="text" maxlength="40" value="하이에듀와 함께 읽음" autocomplete="off" aria-label="도장에 새길 문구">
+      </section>
+
+      <div class="actions">
+        <button id="save" class="btn primary" type="button">PNG 이미지로 저장하기</button>
+        <button id="example" class="btn ghost" type="button">다른 문장 보기</button>
+      </div>
+
+      <p class="tip">입력하는 즉시 오른쪽 책갈피가 바뀝니다. 저장한 이미지는 인쇄해서 책에 끼워도 좋아요. · <button id="reset" class="linkish" type="button">처음 상태로</button></p>
+    </div>
+
+    <!-- ── 오른쪽: 미리보기 ───────────────────────── -->
+    <div class="stage">
+      <span class="stage-tag">Preview</span>
+      <canvas id="bookmark" width="840" height="1480" aria-label="책갈피 미리보기" title="눌러서 크게 보기"></canvas>
+      <div class="stage-meta">
+        <span class="stage-info" id="stageInfo">크림 종이 · 명조체</span>
+        <p class="stage-note">420 × 740 비율<br>PNG 저장 시 2배 해상도(840 × 1480)</p>
+        <button id="zoomBtn" class="zoom-btn" type="button">크게 보기</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="foot">
+    <span><strong>© HiEdu</strong> · 샤넬하마담</span>
+    <span><a href="https://earnest-choux-e0530c.netlify.app/" target="_blank" rel="noopener">하이에듀(HiEdu) 홈페이지</a></span>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="zoom" class="zoom" role="dialog" aria-modal="true" aria-label="책갈피 크게 보기" hidden>
+  <img id="zoomImg" alt="만든 책갈피 크게 보기">
+  <button id="zoomClose" class="zoom-close" type="button">닫기</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ────────────────────────────────────────────────
+     1. 기본 설정
+     ──────────────────────────────────────────────── */
+  var W = 420;          // 책갈피 논리 폭
+  var H = 740;          // 책갈피 논리 높이
+  var SCALE = 2;        // 고해상도(2배) 렌더링
+
+  var canvas = document.getElementById('bookmark');
+  var ctx = canvas.getContext('2d');
+  canvas.width = W * SCALE;
+  canvas.height = H * SCALE;
+
+  var FONTS = {
+    serif: "'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyeongjo', 'Batang', serif",
+    sans:  "'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Nanum Gothic', 'Helvetica Neue', Arial, sans-serif"
+  };
+
+  // 테마별 색상 팔레트
+  var THEMES = {
+    cream: {
+      name: '크림 종이',
+      bg1: '#FDF9F0', bg2: '#EFE1C7',
+      ink: '#3E3020', ink2: '#8B7151',
+      accent: '#C49A5E',
+      ribbon: '#B4614A', ribbonDark: '#8E4632',
+      stamp: '#A9573C',
+      hole: '#E8D7B8',
+      tex: 'fiber'
+    },
+    mint: {
+      name: '연그린',
+      bg1: '#F6FFFB', bg2: '#DDF3E9',
+      ink: '#1C4A3E', ink2: '#5E8A7C',
+      accent: '#3DAF8B',
+      ribbon: '#4FAE91', ribbonDark: '#357F69',
+      stamp: '#2A7F69',
+      hole: '#C9EBDF',
+      tex: 'leaf'
+    },
+    night: {
+      name: '밤하늘',
+      bg1: '#0C1326', bg2: '#22305A',
+      ink: '#F5EFDD', ink2: '#B2BFDF',
+      accent: '#D9BF87',
+      ribbon: '#7A65A4', ribbonDark: '#574578',
+      stamp: '#D8BC84',
+      hole: '#1A2547',
+      tex: 'star'
+    },
+    blossom: {
+      name: '벚꽃 핑크',
+      bg1: '#FFF9FB', bg2: '#F8D9E4',
+      ink: '#57303E', ink2: '#9A6D7C',
+      accent: '#E28AA5',
+      ribbon: '#D97E97', ribbonDark: '#B85E78',
+      stamp: '#B25470',
+      hole: '#F6CBD8',
+      tex: 'petal'
+    }
+  };
+
+  var FONT_NAME = { serif: '명조체', sans: '고딕체' };
+  var state = { theme: 'cream', font: 'serif' };
+
+  var el = {
+    title: document.getElementById('title'),
+    author: document.getElementById('author'),
+    date: document.getElementById('date'),
+    quote: document.getElementById('quote'),
+    stampOn: document.getElementById('stampOn'),
+    stampText: document.getElementById('stampText'),
+    count: document.getElementById('quoteCount'),
+    save: document.getElementById('save'),
+    example: document.getElementById('example'),
+    reset: document.getElementById('reset'),
+    stageInfo: document.getElementById('stageInfo'),
+    zoomBtn: document.getElementById('zoomBtn'),
+    zoom: document.getElementById('zoom'),
+    zoomImg: document.getElementById('zoomImg'),
+    zoomClose: document.getElementById('zoomClose'),
+    toast: document.getElementById('toast')
+  };
+
+  /* ────────────────────────────────────────────────
+     2. 작은 도우미들
+     ──────────────────────────────────────────────── */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  // 씨드를 고정한 난수 (테마를 바꿔도 같은 무늬가 유지됩니다)
+  function rng(seed) {
+    var a = seed;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function font(weight, size) {
+    return weight + ' ' + size + 'px ' + FONTS[state.font];
+  }
+
+  // 자간을 살짝 벌려 한 글자씩 그립니다
+  function textWidthSpaced(text, spacing) {
+    var chars = Array.from(text);
+    var w = 0;
+    for (var i = 0; i < chars.length; i++) w += ctx.measureText(chars[i]).width;
+    return w + spacing * Math.max(0, chars.length - 1);
+  }
+
+  function fillTextSpaced(text, centerX, y, spacing) {
+    var chars = Array.from(text);
+    var total = textWidthSpaced(text, spacing);
+    var x = centerX - total / 2;
+    for (var i = 0; i < chars.length; i++) {
+      var cw = ctx.measureText(chars[i]).width;
+      ctx.fillText(chars[i], x, y);
+      x += cw + spacing;
+    }
+    return total;
+  }
+
+  /* ────────────────────────────────────────────────
+     3. 한글 줄바꿈
+        - 글자 폭을 재어 넘치면 다음 줄로
+        - 쉼표/마침표는 줄 첫머리에 오지 않게
+        - 여는 괄호는 줄 끝에 남지 않게
+     ──────────────────────────────────────────────── */
+  var NO_START = '.,!?:;)]}」』〉》’”…·%';
+  var NO_END = '([{「『〈《‘“';
+
+  function breakByChar(word, maxW, sink) {
+    var line = '';
+    var chars = Array.from(word);
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      var test = line + ch;
+      if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+      if (!line) { line = ch; continue; }
+      if (NO_START.indexOf(ch) >= 0) {
+        sink.push(test);
+        line = '';
+        continue;
+      }
+      var last = line.charAt(line.length - 1);
+      if (NO_END.indexOf(last) >= 0 && line.length > 1) {
+        sink.push(line.slice(0, -1));
+        line = last + ch;
+      } else {
+        sink.push(line);
+        line = ch;
+      }
+    }
+    return line;
+  }
+
+  function wrapLines(text, maxW, fontStr) {
+    ctx.font = fontStr;
+    var out = [];
+    var paragraphs = String(text).replace(/\r/g, '').split('\n');
+
+    for (var p = 0; p < paragraphs.length; p++) {
+      var para = paragraphs[p].replace(/^\s+|\s+$/g, '').replace(/\s+/g, ' ');
+      if (!para) { out.push(''); continue; }
+
+      var words = para.split(' ');
+      var line = '';
+
+      for (var w = 0; w < words.length; w++) {
+        var word = words[w];
+        var test = line ? line + ' ' + word : word;
+
+        if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+        if (line) { out.push(line); line = ''; }
+
+        if (ctx.measureText(word).width > maxW) {
+          line = breakByChar(word, maxW, out);
+        } else {
+          line = word;
+        }
+      }
+      if (line) out.push(line);
+    }
+    return out;
+  }
+
+  // 주어진 폭·높이에 들어가는 가장 큰 글자 크기를 찾습니다
+  function fitText(text, opt) {
+    var sizes = opt.sizes, chosen = null;
+    for (var i = 0; i < sizes.length; i++) {
+      var size = sizes[i];
+      var lh = Math.round(size * opt.lineFactor);
+      var lines = wrapLines(text, opt.maxW, font(opt.weight, size));
+      chosen = { size: size, lh: lh, lines: lines };
+      if (lines.length * lh <= opt.maxH) return chosen;
+    }
+    var maxLines = Math.max(1, Math.floor(opt.maxH / chosen.lh));
+    var kept = chosen.lines.slice(0, maxLines);
+    if (chosen.lines.length > maxLines) {
+      var lastIdx = maxLines - 1;
+      var s = kept[lastIdx];
+      ctx.font = font(opt.weight, chosen.size);
+      while (s.length > 1 && ctx.measureText(s + '…').width > opt.maxW) s = s.slice(0, -1);
+      kept[lastIdx] = s.replace(/\s+$/, '') + '…';
+      chosen.lines = kept;
+    }
+    return chosen;
+  }
+
+  /* ────────────────────────────────────────────────
+     4. 배경 · 질감 · 테두리
+     ──────────────────────────────────────────────── */
+  function drawBackground(t) {
+    var g = ctx.createLinearGradient(0, 0, 60, H);
+    g.addColorStop(0, t.bg1);
+    g.addColorStop(1, t.bg2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    drawTexture(t);
+    drawEdgeShade(t);
+  }
+
+  function drawTexture(t) {
+    var i, x, y, r;
+    var rand = rng(t.tex.length * 137 + 7);
+
+    if (t.tex === 'fiber') {
+      ctx.save();
+      ctx.strokeStyle = '#D8C39F';
+      ctx.lineWidth = 0.8;
+      for (i = 0; i < 64; i++) {
+        x = rand() * W; y = rand() * H;
+        var len = 14 + rand() * 48;
+        ctx.globalAlpha = 0.08 + rand() * 0.12;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + len, y + (rand() - 0.5) * 3);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 0.15;
+      ctx.fillStyle = '#C9AF85';
+      for (i = 0; i < 55; i++) {
+        x = rand() * W; y = rand() * H; r = 0.5 + rand() * 1.3;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
+      }
+      ctx.restore();
+
+    } else if (t.tex === 'leaf') {
+      ctx.save();
+      for (i = 0; i < 24; i++) {
+        x = rand() * W; y = rand() * H; r = 6 + rand() * 16;
+        ctx.globalAlpha = 0.035 + rand() * 0.05;
+        ctx.fillStyle = i % 2 ? '#7FD3B8' : '#B9E9D8';
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
+      }
+      ctx.globalAlpha = 0.14;
+      ctx.strokeStyle = '#8FD5BE';
+      ctx.lineWidth = 0.9;
+      for (i = 0; i < 8; i++) {
+        x = 40 + rand() * (W - 80); y = 70 + rand() * (H - 150);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + 11, y - 13, x + 22, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+    } else if (t.tex === 'star') {
+      ctx.save();
+      for (i = 0; i < 82; i++) {
+        x = rand() * W; y = rand() * H * 0.94;
+        r = 0.4 + rand() * 1.4;
+        ctx.globalAlpha = 0.2 + rand() * 0.58;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
+      }
+      // 달빛
+      var mg = ctx.createRadialGradient(W - 88, 116, 4, W - 88, 116, 56);
+      mg.addColorStop(0, 'rgba(244,232,196,.32)');
+      mg.addColorStop(1, 'rgba(244,232,196,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(W - 88, 116, 56, 0, 6.29); ctx.fill();
+
+      ctx.save();
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = '#F7EFD8';
+      ctx.beginPath(); ctx.arc(W - 88, 116, 13, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = 0.16;
+      ctx.strokeStyle = '#FFFDF3';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(W - 88, 116, 14.5, 0, 6.29); ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+
+    } else if (t.tex === 'petal') {
+      ctx.save();
+      for (i = 0; i < 18; i++) {
+        x = rand() * W; y = rand() * H;
+        r = 4 + rand() * 7;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rand() * 6.28);
+        ctx.globalAlpha = 0.15 + rand() * 0.2;
+        ctx.fillStyle = i % 3 === 0 ? '#F7B9CB' : '#FBD3DF';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r, r * 0.55, 0, 0, 6.29);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.globalAlpha = 0.1;
+      ctx.strokeStyle = '#D79CB0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(W - 54, 214);
+      ctx.bezierCurveTo(W - 74, 190, W - 62, 168, W - 84, 148);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 안쪽 테두리
+    ctx.save();
+    ctx.strokeStyle = t.accent;
+    ctx.globalAlpha = 0.24;
+    ctx.lineWidth = 1;
+    roundRect(16, 16, W - 32, H - 32, 8);
+    ctx.stroke();
+    ctx.globalAlpha = 0.11;
+    roundRect(22, 22, W - 44, H - 44, 6);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawEdgeShade(t) {
+    ctx.save();
+    var left = ctx.createLinearGradient(0, 0, 30, 0);
+    left.addColorStop(0, 'rgba(60,40,20,.10)');
+    left.addColorStop(1, 'rgba(60,40,20,0)');
+    ctx.fillStyle = left;
+    ctx.fillRect(0, 0, 30, H);
+
+    var bottom = ctx.createLinearGradient(0, H, 0, H - 26);
+    bottom.addColorStop(0, 'rgba(60,40,20,.08)');
+    bottom.addColorStop(1, 'rgba(60,40,20,0)');
+    ctx.fillStyle = bottom;
+    ctx.fillRect(0, H - 26, W, 26);
+    ctx.restore();
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* ────────────────────────────────────────────────
+     5. 리본 · 구멍 장식
+     ──────────────────────────────────────────────── */
+  function drawRibbon(t) {
+    var cx = W / 2;
+
+    var g = ctx.createLinearGradient(cx - 10, 0, cx + 10, 0);
+    g.addColorStop(0, t.ribbonDark);
+    g.addColorStop(0.4, t.ribbon);
+    g.addColorStop(0.75, t.ribbon);
+    g.addColorStop(1, t.ribbonDark);
+
+    // 위에서 구멍으로 들어가는 띠
+    ctx.fillStyle = g;
+    ctx.fillRect(cx - 6, -2, 12, 48);
+
+    // 아래로 늘어지는 리본 꼬리
+    ctx.save();
+    ctx.shadowColor = 'rgba(40,25,10,.22)';
+    ctx.shadowBlur = 7;
+    ctx.shadowOffsetY = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - 7, 46);
+    ctx.lineTo(cx - 9.5, 134);
+    ctx.lineTo(cx, 120);
+    ctx.lineTo(cx + 9.5, 134);
+    ctx.lineTo(cx + 7, 46);
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.restore();
+
+    // 리본 위 접힌 선
+    ctx.save();
+    ctx.globalAlpha = 0.28;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - 2.5, 50);
+    ctx.lineTo(cx - 3.5, 124);
+    ctx.stroke();
+    ctx.restore();
+
+    // 펀칭 구멍
+    ctx.beginPath();
+    ctx.arc(cx, 48, 8, 0, 6.29);
+    ctx.fillStyle = t.hole;
+    ctx.fill();
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.strokeStyle = t.accent;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ────────────────────────────────────────────────
+     6. 장식 · 도장
+     ──────────────────────────────────────────────── */
+  function drawOrnament(t, cx, y) {
+    ctx.save();
+    ctx.strokeStyle = t.accent;
+    ctx.fillStyle = t.accent;
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - 62, y);
+    ctx.lineTo(cx - 20, y);
+    ctx.moveTo(cx + 20, y);
+    ctx.lineTo(cx + 62, y);
+    ctx.stroke();
+
+    ctx.globalAlpha = 0.62;
+    ctx.beginPath();
+    ctx.moveTo(cx, y - 3.4);
+    ctx.lineTo(cx + 3.4, y);
+    ctx.lineTo(cx, y + 3.4);
+    ctx.lineTo(cx - 3.4, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawStamp(t, cx, cy, text) {
+    if (!text) return;
+
+    var w = 252, h = 54;
+    var left = cx - w / 2, top = cy - h / 2;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.022);          // 손으로 찍은 듯 살짝 기울임
+    ctx.translate(-cx, -cy);
+    ctx.globalAlpha = 0.86;
+    ctx.strokeStyle = t.stamp;
+    ctx.fillStyle = t.stamp;
+
+    // 이중 테두리
+    ctx.lineWidth = 2;
+    roundRect(left, top, w, h, 9);
+    ctx.stroke();
+    ctx.lineWidth = 0.9;
+    roundRect(left + 5, top + 5, w - 10, h - 10, 6);
+    ctx.stroke();
+
+    // 글자 크기 자동 조절 (한 줄)
+    var size = 16;
+    for (; size > 7; size--) {
+      ctx.font = font(700, size);
+      if (ctx.measureText(text).width <= w - 34) break;
+    }
+    // 아주 긴 문구는 테두리 밖으로 나가지 않게 줄임표 처리
+    var stampLine = text;
+    while (stampLine.length > 1 && ctx.measureText(stampLine + '…').width > w - 26) {
+      stampLine = stampLine.slice(0, -1);
+    }
+    if (stampLine !== text) stampLine = stampLine.replace(/\s+$/, '') + '…';
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = font(700, size);
+    ctx.fillText(stampLine, cx, cy + 0.5);
+
+    ctx.restore();
+  }
+
+  function drawQuietMark(t, cx, cy) {
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    ctx.strokeStyle = t.accent;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - 26, cy - 6);
+    ctx.lineTo(cx, cy + 6);
+    ctx.lineTo(cx + 26, cy - 6);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ────────────────────────────────────────────────
+     7. 본문 그리기
+     ──────────────────────────────────────────────── */
+  function draw() {
+    var t = THEMES[state.theme];
+    var cx = W / 2;
+    var title = (el.title.value || '').trim();
+    var author = (el.author.value || '').trim();
+    var quote = (el.quote.value || '').replace(/\s+$/, '');
+    var stampText = (el.stampText.value || '').trim();
+
+    ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    drawBackground(t);
+    drawRibbon(t);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // ── 제목 ──
+    var y = 176;
+    if (title) {
+      var tf = fitText(title, {
+        maxW: 298, maxH: 88,
+        sizes: [30, 28, 26, 24, 22, 20, 18, 17],
+        weight: 700, lineFactor: 1.34
+      });
+      ctx.fillStyle = t.ink;
+      ctx.font = font(700, tf.size);
+      for (var i = 0; i < tf.lines.length; i++) {
+        ctx.fillText(tf.lines[i], cx, y + tf.lh / 2 + i * tf.lh);
+      }
+      y += tf.lines.length * tf.lh;
+    } else {
+      y += 34;
+    }
+
+    // ── 지은이 ──
+    if (author) {
+      y += 11;
+      ctx.save();
+      ctx.fillStyle = t.ink2;
+      ctx.globalAlpha = 0.95;
+      ctx.font = font(400, 14.5);
+      fillTextSpaced(author, cx, y, 1.1);
+      ctx.restore();
+      y += 18;
+    } else {
+      y += 6;
+    }
+
+    // ── 장식 ──
+    var ornY = y + 17;
+    drawOrnament(t, cx, ornY);
+
+    // ── 한 문장 ──
+    var quoteTop = Math.max(ornY + 34, 300);
+    var quoteBottom = 564;
+    var areaH = quoteBottom - quoteTop;
+
+    if (quote.trim()) {
+      var qf = fitText(quote, {
+        maxW: 300, maxH: areaH,
+        sizes: [24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13],
+        weight: 500, lineFactor: 1.78
+      });
+      var blockH = qf.lines.length * qf.lh;
+      var qy = quoteTop + Math.max(0, (areaH - blockH) / 2);
+      ctx.fillStyle = t.ink;
+      ctx.font = font(500, qf.size);
+      for (var j = 0; j < qf.lines.length; j++) {
+        ctx.fillText(qf.lines[j], cx, qy + qf.lh / 2 + j * qf.lh);
+      }
+    } else {
+      ctx.save();
+      ctx.globalAlpha = 0.4;
+      ctx.fillStyle = t.ink2;
+      ctx.font = font(400, 16.5);
+      ctx.fillText('기억하고 싶은 한 문장을', cx, quoteTop + areaH / 2 - 15);
+      ctx.fillText('적어 보세요', cx, quoteTop + areaH / 2 + 15);
+      ctx.restore();
+    }
+
+    // ── 읽은 날짜 ──
+    var dateStr = formatDate(el.date.value);
+    if (dateStr) {
+      ctx.save();
+      ctx.globalAlpha = 0.92;
+      ctx.fillStyle = t.ink2;
+      ctx.font = font(400, 12.5);
+      var label = dateStr + ' 읽음';
+      var dw = ctx.measureText(label).width;
+      ctx.fillText(label, cx, 590);
+      ctx.globalAlpha = 0.4;
+      ctx.strokeStyle = t.accent;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - dw / 2 - 14, 590); ctx.lineTo(cx - dw / 2 - 32, 590);
+      ctx.moveTo(cx + dw / 2 + 14, 590); ctx.lineTo(cx + dw / 2 + 32, 590);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // ── 도장 ──
+    if (el.stampOn.checked) {
+      drawStamp(t, cx, 648, stampText);
+    } else {
+      drawQuietMark(t, cx, 640);
+    }
+  }
+
+  function formatDate(v) {
+    if (!v) return '';
+    var parts = String(v).split('-');
+    if (parts.length !== 3) return '';
+    return parts[0] + '. ' + parts[1] + '. ' + parts[2] + '.';
+  }
+
+  /* ────────────────────────────────────────────────
+     8. 화면 갱신 예약
+     ──────────────────────────────────────────────── */
+  var pending = false;
+  function requestDraw() {
+    if (pending) return;
+    pending = true;
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { pending = false; draw(); });
+    } else {
+      setTimeout(function () { pending = false; draw(); }, 16);
+    }
+  }
+
+  function updateCount() {
+    el.count.textContent = String(el.quote.value.length);
+  }
+
+  function updateMeta() {
+    el.stageInfo.textContent = THEMES[state.theme].name + ' · ' + FONT_NAME[state.font];
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.className = 'toast show';
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { el.toast.className = 'toast'; }, 2400);
+  }
+
+  /* ―――― 크게 보기 ―――― */
+  function openZoom() {
+    el.zoomImg.src = canvas.toDataURL('image/png');
+    el.zoom.hidden = false;
+    document.body.style.overflow = 'hidden';
+    el.zoomClose.focus();
+  }
+  function closeZoom() {
+    el.zoom.hidden = true;
+    el.zoomImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  el.zoomBtn.addEventListener('click', openZoom);
+  el.zoomClose.addEventListener('click', closeZoom);
+  el.zoom.addEventListener('click', function (e) {
+    if (e.target === el.zoom) closeZoom();
+  });
+  canvas.addEventListener('click', openZoom);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !el.zoom.hidden) closeZoom();
+  });
+
+  /* ────────────────────────────────────────────────
+     9. 이벤트 연결
+     ──────────────────────────────────────────────── */
+  ['title', 'author', 'quote', 'stampText', 'date'].forEach(function (k) {
+    el[k].addEventListener('input', function () {
+      if (k === 'quote') updateCount();
+      requestDraw();
+    });
+    el[k].addEventListener('change', requestDraw);
+  });
+
+  el.stampOn.addEventListener('change', function () {
+    el.stampText.disabled = !el.stampOn.checked;
+    requestDraw();
+  });
+
+  var themeBtns = document.querySelectorAll('.theme');
+  Array.prototype.forEach.call(themeBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      state.theme = btn.getAttribute('data-theme');
+      Array.prototype.forEach.call(themeBtns, function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      updateMeta();
+      requestDraw();
+    });
+  });
+
+  var fontBtns = document.querySelectorAll('.fonts button');
+  Array.prototype.forEach.call(fontBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      state.font = btn.getAttribute('data-font');
+      Array.prototype.forEach.call(fontBtns, function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      updateMeta();
+      requestDraw();
+    });
+  });
+
+  /* ────────────────────────────────────────────────
+     10. 예시 문장 (다른 문장 보기)
+     ──────────────────────────────────────────────── */
+  var EXAMPLES = [
+    {
+      title: '서시', author: '윤동주',
+      quote: '죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를.'
+    },
+    {
+      title: '풀꽃', author: '나태주',
+      quote: '자세히 보아야 예쁘다\n오래 보아야 사랑스럽다\n너도 그렇다.'
+    },
+    {
+      title: '진달래꽃', author: '김소월',
+      quote: '나 보기가 역겨워\n가실 때에는\n말없이 고이 보내 드리우리다.'
+    },
+    {
+      title: '수선화에게', author: '정호승',
+      quote: '울지 마라\n외로우니까 사람이다\n살아간다는 것은 외로움을 견디는 일이다.'
+    },
+    {
+      title: '겨울사랑', author: '박노해',
+      quote: '이 추운 떨림이 없다면\n꽃은 무엇으로 피어나고\n무슨 기운으로 향기를 낼 수 있겠느냐.'
+    },
+    {
+      title: '담쟁이', author: '도종환',
+      quote: '저것은 벽\n어쩔 수 없는 벽이라고 우리가 느낄 때\n담쟁이는 말없이 그 벽을 오른다.'
+    }
+  ];
+  var exIndex = 0;
+
+  el.example.addEventListener('click', function () {
+    exIndex = (exIndex + 1) % EXAMPLES.length;
+    var ex = EXAMPLES[exIndex];
+    el.title.value = ex.title;
+    el.author.value = ex.author;
+    el.quote.value = ex.quote;
+    updateCount();
+    requestDraw();
+    toast('「' + ex.title + '」 · ' + ex.author);
+  });
+
+  // 처음 상태로
+  el.reset.addEventListener('click', function () {
+    if (!window.confirm('입력한 내용을 지우고 처음 상태로 돌아갈까요?')) return;
+    el.title.value = '서시';
+    el.author.value = '윤동주';
+    el.quote.value = '죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를.';
+    el.date.value = todayISO();
+    el.stampOn.checked = true;
+    el.stampText.value = '하이에듀와 함께 읽음';
+    el.stampText.disabled = false;
+    state.theme = 'cream';
+    state.font = 'serif';
+    Array.prototype.forEach.call(themeBtns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme') === 'cream' ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(fontBtns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-font') === 'serif' ? 'true' : 'false');
+    });
+    exIndex = 0;
+    updateCount();
+    updateMeta();
+    requestDraw();
+  });
+
+  /* ────────────────────────────────────────────────
+     11. PNG 저장
+     ──────────────────────────────────────────────── */
+  el.save.addEventListener('click', function () {
+    var title = (el.title.value || '책갈피').trim().replace(/[\\/:*?"<>|]/g, '');
+    var d = el.date.value ? el.date.value.replace(/-/g, '') : todayISO().replace(/-/g, '');
+    var name = '하이에듀_책갈피_' + (title || '제목없음') + '_' + d + '.png';
+
+    function download(url, revoke) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    }
+
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (blob) {
+          download(URL.createObjectURL(blob), true);
+          toast('PNG 파일을 저장했어요');
+        } else {
+          download(canvas.toDataURL('image/png'), false);
+          toast('PNG 파일을 저장했어요');
+        }
+      }, 'image/png');
+    } else {
+      download(canvas.toDataURL('image/png'), false);
+      toast('PNG 파일을 저장했어요');
+    }
+  });
+
+  /* ────────────────────────────────────────────────
+     12. 시작
+     ──────────────────────────────────────────────── */
+  el.date.value = todayISO();
+  el.stampText.disabled = !el.stampOn.checked;
+  updateCount();
+  updateMeta();
+  draw();
+
+  // 한글 웹폰트가 준비되면 다시 그립니다
+  function redrawAfterFonts() {
+    if (!document.fonts) return;
+    if (document.fonts.load) {
+      var sample = el.title.value + el.author.value + el.quote.value + el.stampText.value + '읽음 하이에듀';
+      Promise.all([
+        document.fonts.load('700 30px "Noto Serif KR"', sample),
+        document.fonts.load('500 22px "Noto Serif KR"', sample),
+        document.fonts.load('400 14px "Noto Serif KR"', sample),
+        document.fonts.load('700 16px "Noto Sans KR"', sample),
+        document.fonts.load('400 14px "Noto Sans KR"', sample)
+      ]).then(requestDraw, function () {});
+    }
+    if (document.fonts.ready) document.fonts.ready.then(requestDraw);
+  }
+  redrawAfterFonts();
+})();
+</script>
+</body>
+</html>
