@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 AI 새해 연하장 · 하마담아트</title>
+<meta name="description" content="“AI야, 네가 곁에서 지켜본 2026년의 나는 어떤 사람이었어?” 따뜻한 회고 · 날카로운 점검 · 가벼운 재미 3가지 분위기로 여는 새해 편지">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하마담아트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 AI 새해 연하장 · 하마담아트">
+<meta property="og:description" content="“AI야, 네가 곁에서 지켜본 2026년의 나는 어떤 사람이었어?” 따뜻한 회고 · 날카로운 점검 · 가벼운 재미 3가지 분위기로 여는 새해 편지">
+<meta property="og:image" content="https://nuguni21-blip.github.io/AI-lecture/newyear-2027/hero-sheep.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="667">
+<meta property="og:url" content="https://nuguni21-blip.github.io/AI-lecture/newyear-2027/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 AI 새해 연하장 · 하마담아트">
+<meta name="twitter:description" content="“AI야, 네가 곁에서 지켜본 2026년의 나는 어떤 사람이었어?” 따뜻한 회고 · 날카로운 점검 · 가벼운 재미 3가지 분위기로 여는 새해 편지">
+<meta name="twitter:image" content="https://nuguni21-blip.github.io/AI-lecture/newyear-2027/hero-sheep.jpg">
+<style>
+/*
+  Three possible physical forms for this page:
+  1. All-dark midnight lacquer card (atmospheric at night, heavy in daylight)
+  2. Plain bright white digital form (readable, forgettable)
+  3. Warm ivory hanji letter sheet carrying a midnight-indigo moon-sheep art postcard on top,
+     accented with the sheep's muted crimson velvet ribbon (#9a3438) and deep night navy (#16253b)
+  Chosen: #3 — Best of both worlds: unforgettable storybook cover + calm, dignified, easy-to-read
+  white-ivory letter for daylight KakaoTalk viewing across every generation.
+*/
+:root {
+  --paper-outer: #f2ece1;
+  --paper: #fffdf8;
+  --paper-soft: #f7f3eb;
+  --navy: #16253b;
+  --navy-deep: #0f1b2d;
+  --ribbon: #9a3438;
+  --ribbon-soft: #f8ecec;
+  --gold-line: #d6c5a3;
+  --ink: #222631;
+  --ink-muted: #525866;
+  --ink-dim: #767d8c;
+  --border: #e5dccb;
+  --ok: #256f4e;
+  --display: "Hahmlet", "Apple SD Gothic Neo", Georgia, serif;
+  --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper-outer);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  background:
+    radial-gradient(900px 420px at 50% 0%, #faf6ee 0%, var(--paper-outer) 70%);
+  min-height: 100vh;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px 14px calc(44px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding: 28px 20px calc(56px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Envelope-like letter sheet */
+.letter-shell {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(22, 37, 59, 0.08);
+}
+
+/* Top twilight art postcard */
+.hero {
+  position: relative;
+  background: #0d1a2b;
+  overflow: hidden;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 390px;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(to bottom, rgba(16, 29, 46, 0) 0%, rgba(16, 29, 46, 0.68) 72%, #111f32 100%);
+  pointer-events: none;
+}
+
+.cover-caption {
+  background: #111f32;
+  color: #f4efe4;
+  padding: 6px 24px 28px;
+  text-align: center;
+}
+
+.year-mark {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 500;
+  color: #ebdcb8;
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: clamp(24px, 5.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  color: #faf6ee;
+  margin: 0 0 12px;
+  word-break: keep-all;
+}
+
+.hero-sub {
+  font-size: 15.5px;
+  color: #cfd6e0;
+  margin: 0 auto;
+  max-width: 490px;
+  word-break: keep-all;
+}
+
+/* Ribbon divider bridging night postcard & white letter */
+.ribbon-seam {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 22px 6px;
+  background: var(--paper);
+}
+
+.ribbon-seam::before,
+.ribbon-seam::after {
+  content: "";
+  flex: 1;
+  max-width: 110px;
+  height: 1px;
+  background: var(--gold-line);
+}
+
+.ribbon-knot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ribbon);
+  box-shadow: 0 0 0 4px var(--ribbon-soft);
+}
+
+.question-wrap {
+  padding: 12px 24px 22px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.question-quote {
+  margin: 0 auto;
+  max-width: 500px;
+  font-family: var(--display);
+  font-size: clamp(19px, 4.6vw, 23px);
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.question-note {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-dim);
+}
+
+/* Content body on crisp warm ivory */
+main {
+  padding: 26px 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 600px) {
+  main {
+    padding: 32px 32px 14px;
+  }
+}
+
+.section h2 {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.section-desc {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+  word-break: keep-all;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+.step {
+  background: var(--paper-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 15px;
+  min-width: 0;
+}
+
+.step-num {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ribbon);
+  margin-bottom: 4px;
+}
+
+.step-text {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* Mood selector */
+.mood-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 540px) {
+  .mood-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mood-btn {
+  appearance: none;
+  border: 1.5px solid var(--border);
+  background: var(--paper-soft);
+  color: var(--ink-muted);
+  border-radius: 14px;
+  padding: 13px 13px;
+  min-height: 64px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  font-family: var(--body);
+}
+
+.mood-btn:active { transform: scale(0.98); }
+
+.mood-btn[aria-pressed="true"] {
+  background: var(--ribbon-soft);
+  border-color: var(--ribbon);
+  color: var(--ink);
+}
+
+.mood-title {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: inherit;
+  margin-bottom: 2px;
+}
+
+.mood-btn[aria-pressed="true"] .mood-title {
+  color: var(--ribbon);
+}
+
+.mood-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-dim);
+  line-height: 1.35;
+}
+
+.mood-btn[aria-pressed="true"] .mood-sub {
+  color: var(--ink-muted);
+}
+
+/* Prompt box styled like a neat inner letter */
+.prompt-box {
+  background: #f9f6f0;
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+  padding: 18px 17px;
+  font-size: 15px;
+  line-height: 1.74;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  max-height: 430px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .actions {
+    flex-direction: row;
+  }
+}
+
+.btn {
+  appearance: none;
+  flex: 1;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-family: var(--body);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  border: 1.5px solid transparent;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: var(--navy);
+  color: #faf6ee;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--navy);
+  border-color: var(--gold-line);
+}
+
+.btn-done {
+  background: var(--ok) !important;
+  color: #ffffff !important;
+  border-color: var(--ok) !important;
+}
+
+/* Note */
+.note-area {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--gold-line);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15.5px;
+  line-height: 1.58;
+  resize: vertical;
+  outline: none;
+}
+
+.note-area:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(22, 37, 59, 0.08);
+}
+.note-area::placeholder { color: #9a9fab; }
+
+.note-status {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-dim);
+  min-height: 20px;
+}
+
+.notice-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-muted);
+  font-size: 14.5px;
+  line-height: 1.68;
+  word-break: keep-all;
+}
+
+.notice-list li + li { margin-top: 6px; }
+
+footer {
+  margin-top: 24px;
+  padding: 26px 22px 30px;
+  text-align: center;
+  background: var(--paper-soft);
+  border-top: 1px solid var(--border);
+}
+
+.sign-name {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 6px;
+}
+
+.sign-role {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0 0 14px;
+  word-break: keep-all;
+}
+
+.sign-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--gold-line);
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--navy);
+  color: #faf6ee;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 27, 45, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <article class="letter-shell">
+    <header class="hero">
+      <img src="hero-sheep.jpg" alt="고요한 달빛과 별자리 아래 양쪽 귀에 빨간 리본을 단 하얀 뽀글뽀글 양 인형">
+    </header>
+    <div class="cover-caption">
+      <p class="year-mark">2027 정미년 · 붉은 양의 해</p>
+      <h1>AI가 기억하는 나의 2026년,<br>가볍게 여는 2027년 첫걸음</h1>
+      <p class="hero-sub">올 한 해 AI와 주고받은 수많은 질문 속에,<br>내가 애쓴 흔적과 다음 길이 조용히 쌓여 있어요.</p>
+    </div>
+
+    <div class="ribbon-seam" aria-hidden="true"><span class="ribbon-knot"></span></div>
+    <div class="question-wrap">
+      <p class="question-quote">“AI야, 네가 곁에서 지켜본<br>2026년의 나는 어떤 사람이었어?”</p>
+      <p class="question-note">한 해의 마지막에 꺼내 읽는 나만의 새해 편지</p>
+    </div>
+
+    <main>
+      <section class="section" aria-label="이용 방법">
+        <h2>딱 3단계로 열어 보세요</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-text">아래에서 오늘 내 마음에 맞는 <strong>분위기</strong>를 고릅니다.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-text"><strong>프롬프트 복사하기</strong>를 눌러 평소 쓰던 AI 새 창에 붙입니다.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-text">답변 중 가장 오래 남는 <strong>한 문장</strong>을 아래에 적어 둡니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <section class="section" aria-label="프롬프트 선택 및 복사">
+        <h2>오늘의 분위기 고르기</h2>
+        <p class="section-desc">버튼을 누르면 프롬프트 말투와 질문 깊이가 바로 바뀝니다.</p>
+
+        <div class="mood-grid" role="group" aria-label="연하장 분위기">
+          <button type="button" class="mood-btn" data-mood="warm" aria-pressed="true">
+            <span class="mood-title">따뜻한 회고</span>
+            <span class="mood-sub">지인·가족용 · 다정한 편지체</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="sharp" aria-pressed="false">
+            <span class="mood-title">날카로운 점검</span>
+            <span class="mood-sub">강사·직장인용 · 실행 전략 중심</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="fun" aria-pressed="false">
+            <span class="mood-title">가벼운 재미</span>
+            <span class="mood-sub">학생·입문자용 · 별명과 3줄 응원</span>
+          </button>
+        </div>
+
+        <div id="promptBox" class="prompt-box" tabindex="0" aria-label="복사할 프롬프트 본문"></div>
+
+        <div class="actions">
+          <button type="button" id="copyPromptBtn" class="btn btn-primary">프롬프트 복사하기</button>
+          <button type="button" id="copyShareBtn" class="btn btn-secondary">카톡 전송용 인사말 보기</button>
+        </div>
+        <div id="shareWrap" style="display:none;margin-top:14px;">
+          <label for="shareText" style="display:block;font-size:14px;color:var(--ink-muted);margin-bottom:6px;">아래 인사말을 길게 눌러 복사해 카톡에 붙여 넣으세요</label>
+          <textarea id="shareText" class="note-area" readonly style="min-height:168px;"></textarea>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <section class="section" aria-label="나만의 2027 한 줄">
+        <h2>내가 간직할 2027 한 줄</h2>
+        <p class="section-desc">AI 답변에서 가장 마음에 닿았던 한 문장을 남겨 두세요. 이 기기 안에 조용히 저장됩니다.</p>
+        <textarea id="noteInput" class="note-area" placeholder="예: 2027년에는 서두르지 않고 내 속도로 하나씩 완성한다."></textarea>
+        <div id="noteStatus" class="note-status" aria-live="polite"></div>
+      </section>
+
+      <hr class="divider">
+
+      <section class="section" aria-label="알아 두시면 좋아요">
+        <h2>건강하게 활용하는 약속</h2>
+        <ul class="notice-list">
+          <li>대화 기록이 적거나 메모리 기능이 꺼져 있으면 ‘기록 없음’이 나올 수 있어요.</li>
+          <li>AI가 읽는 것은 대화 속의 모습일 뿐, 나의 전부는 아닙니다. 맞는 말만 담고 아닌 말은 웃으며 넘기세요.</li>
+          <li>건강·재정·가족·타인 실명 같은 민감한 개인정보는 결과에 담지 않도록 프롬프트 안에 안전장치를 넣어 두었습니다.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p class="sign-name">하양숙 드림</p>
+      <p class="sign-role">AI 활용 강사 · 한국AI윤리위원회 AI 윤리 교육위원 · 하마담아트</p>
+      <a class="sign-link" href="https://blog.naver.com/nuguni0428" target="_blank" rel="noopener">하마담아트 블로그 놀러가기</a>
+    </footer>
+  </article>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var NOTE_KEY = "ny2027_one_line";
+  var MOOD_KEY = "ny2027_mood";
+
+  var promptBox = document.getElementById("promptBox");
+  var copyPromptBtn = document.getElementById("copyPromptBtn");
+  var copyShareBtn = document.getElementById("copyShareBtn");
+  var shareWrap = document.getElementById("shareWrap");
+  var shareTextEl = document.getElementById("shareText");
+  var noteInput = document.getElementById("noteInput");
+  var noteStatus = document.getElementById("noteStatus");
+  var moodBtns = document.querySelectorAll(".mood-btn");
+  var toastEl = document.getElementById("toast");
+
+  var currentMood = "warm";
+  try {
+    var savedMood = localStorage.getItem(MOOD_KEY);
+    if (savedMood === "warm" || savedMood === "sharp" || savedMood === "fun") {
+      currentMood = savedMood;
+    }
+    var savedNote = localStorage.getItem(NOTE_KEY);
+    if (savedNote) {
+      noteInput.value = savedNote;
+      noteStatus.textContent = "저장된 한 줄이 있어요.";
+    }
+  } catch (e) {}
+
+  function buildPrompt(mood) {
+    var commonRules = [
+      "[안전·정직 약속]",
+      "- 기록에 없는 내용은 지어내지 말고 '기록 없음'이라고 솔직하게 적어 주세요.",
+      "- 사실과 추론을 구분하고, 짐작한 부분에는 (짐작)이라고 표시해 주세요.",
+      "- 건강, 재정, 가족사, 타인의 이름 등 민감한 개인정보는 결과에 넣지 말아 주세요.",
+      "- 추가 질문은 하지 말고, 지금 알 수 있는 기록만으로 한 번에 완성해 주세요."
+    ].join("\n");
+
+    if (mood === "warm") {
+      return [
+        "당신은 올 한 해 내 곁을 조용히 지켜본 다정하고 통찰력 있는 기록자입니다.",
+        "지금까지 나와 나눈 대화와 기억을 바탕으로, 2026년의 나에게 보내는 회고 편지와 2027년 첫걸음 안내를 써 주세요.",
+        "",
+        "[1장 · AI가 기억한 나의 2026]",
+        "- 올해의 나를 한 줄 제목으로 붙인다면 무엇인가요?",
+        "- 내가 가장 자주 마음을 쏟았던 주제 3가지는 무엇이었나요?",
+        "- 스스로는 당연하게 넘겼지만 분명히 해낸 일 2가지를 짚어 주세요.",
+        "",
+        "[2장 · 내가 미처 몰랐던 나의 습관]",
+        "- 올해를 버티게 해 준 나만의 좋은 결 하나는 무엇인가요?",
+        "- 애쓰느라 조금 지치게 만들었던 패턴 하나도 부드럽게 알려 주세요.",
+        "",
+        "[3장 · 2027년, 가볍게 열어 볼 첫걸음]",
+        "- 새해에 조금 덜어내도 좋은 짐 1가지와 계속 품고 갈 것 1가지를 제안해 주세요.",
+        "- 1월 첫 주에 30분 안에 끝낼 수 있는 아주 작은 첫 행동 1가지를 적어 주세요.",
+        "",
+        "[4장 · 새해 응원 엽서]",
+        "- 따뜻한 편지 말투로 2027년 응원의 말 3줄과, 지인에게 나눠도 좋은 나의 한 줄 다짐을 만들어 주세요.",
+        "",
+        commonRules
+      ].join("\n");
+    }
+
+    if (mood === "sharp") {
+      return [
+        "당신은 핵심을 짚어 주는 객관적인 전략 파트너입니다.",
+        "지금까지 나와 나눈 대화와 작업 기록을 토대로, 2026년 결산 리포트와 2027년 실행 계획을 표와 목록으로 정리해 주세요.",
+        "빈말과 과한 칭찬은 빼고, 실제 근거를 한 줄씩 붙여 답해 주세요.",
+        "",
+        "[1장 · 결과로 본 2026]",
+        "- 올해의 핵심 성과 3가지와 시작했지만 멈춘 일 2가지를 구분해 주세요.",
+        "- 반복해서 찾은 주제 TOP 3와 그 뒤에 숨어 있던 진짜 목적을 짚어 주세요.",
+        "",
+        "[2장 · 성장 속도를 가른 패턴]",
+        "- 시간을 아껴 주거나 성과를 키운 나만의 강점 1가지는 무엇인가요?",
+        "- 듣기 불편해도 꼭 알아야 할 병목(에너지가 새는 습관) 1가지를 솔직하게 말해 주세요.",
+        "",
+        "[3장 · 2027년 실행 설계]",
+        "- 2027년에 집중할 단 하나의 우선순위와 연말에 확인할 측정 기준을 제시해 주세요.",
+        "- 그 병목이 다시 찾아올 때 쓸 '만약 ~하면, 나는 ~한다' 대응 규칙 1줄을 만들어 주세요.",
+        "- 1월 첫째 주에 완료 기준이 분명한 30분 행동 1가지를 지정해 주세요.",
+        "",
+        "[4장 · 한 장 요약]",
+        "- 2026년 한 줄 정의, 2027년 한 줄 목표, 공유 가능한 3줄 결산을 마지막에 정리해 주세요.",
+        "",
+        commonRules
+      ].join("\n");
+    }
+
+    return [
+      "당신은 유쾌하고 센스 있는 친구 같은 AI 작가입니다.",
+      "지금까지 나와 나눈 대화와 기억을 바탕으로, 2026년 미니 시상식과 2027년 재미있는 예고를 만들어 주세요.",
+      "무겁지 않고 읽자마자 미소 지어지게, 쉽고 경쾌한 말투로 써 주세요.",
+      "",
+      "[1장 · 2026년 AI가 뽑은 나의 별명]",
+      "- 나에게 딱 어울리는 올해의 별명 1개와 짧은 선정 이유",
+      "- 나를 설명하는 해시태그 3개 (#키워드)",
+      "- 올해 내가 제일 열심히 판 분야 '대상(大賞)' 수상 발표",
+      "",
+      "[2장 · AI가 살짝 본 귀여운 특징]",
+      "- 내가 자주 하는 질문 스타일이나 반전 매력 1가지",
+      "- 올해 조금 아쉽게 놓친 재미있는 과제 1가지",
+      "",
+      "[3장 · 2027년 정미년(붉은 양의 해) 가벼운 예고]",
+      "- 2027년에 나랑 잘 맞을 새로운 취미·도전 1가지",
+      "- 1월에 부담 없이 해 볼 10분짜리 작은 미션 1가지",
+      "",
+      "[4장 · 친구에게 자랑하는 3줄 카드]",
+      "- 카톡에 그대로 붙여 넣어도 자연스러운 1인칭 3줄 요약",
+      "",
+      commonRules
+    ].join("\n");
+  }
+
+  function render() {
+    moodBtns.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-mood") === currentMood ? "true" : "false");
+    });
+    promptBox.textContent = buildPrompt(currentMood);
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2200);
+  }
+
+  function selectNodeText(el) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function tryCopyText(text, fallbackEl, btn, okLabel) {
+    var orig = btn.textContent;
+    var copied = false;
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      copied = document.execCommand("copy");
+    } catch (e) {
+      copied = false;
+    }
+    document.body.removeChild(ta);
+
+    if (copied) {
+      btn.classList.add("btn-done");
+      btn.textContent = okLabel;
+      showToast(okLabel);
+      setTimeout(function () {
+        btn.classList.remove("btn-done");
+        btn.textContent = orig;
+      }, 1800);
+    } else if (fallbackEl) {
+      if (fallbackEl.tagName === "TEXTAREA") {
+        fallbackEl.focus();
+        fallbackEl.select();
+      } else {
+        selectNodeText(fallbackEl);
+      }
+      showToast("전체 선택됐어요! 길게 눌러 복사하세요.");
+    } else {
+      showToast("본문을 길게 눌러 복사해 주세요.");
+    }
+  }
+
+  function buildShareText() {
+    return [
+      "새해를 맞으며, AI에게 꼭 한 번 물어보세요.",
+      "“AI야, 네가 곁에서 지켜본 2026년의 나는 어떤 사람이었어?”",
+      "",
+      "따뜻한 회고 · 날카로운 점검 · 가벼운 재미 3가지 분위기로 골라 쓰는 새해 연하장을 준비했어요.",
+      "복사해서 쓰시던 ChatGPT나 Claude 새 창에 붙여 넣으면 나만의 2026 결산과 2027 첫걸음이 바로 나옵니다.",
+      "",
+      "💌 연하장 열기: https://nuguni21-blip.github.io/AI-lecture/newyear-2027/",
+      "",
+      "지난 한 해 동안 정말 수고 많으셨어요. 2027년 정미년에도 건강하고 반짝이는 날들 되세요!",
+      "— 하양숙(하마담아트) 드림"
+    ].join("\n");
+  }
+
+  moodBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentMood = btn.getAttribute("data-mood");
+      try { localStorage.setItem(MOOD_KEY, currentMood); } catch (e) {}
+      render();
+    });
+  });
+
+  copyPromptBtn.addEventListener("click", function () {
+    tryCopyText(promptBox.textContent, promptBox, copyPromptBtn, "프롬프트 복사 완료!");
+  });
+
+  copyShareBtn.addEventListener("click", function () {
+    var shareText = buildShareText();
+    shareTextEl.value = shareText;
+    shareWrap.style.display = "block";
+    tryCopyText(shareText, shareTextEl, copyShareBtn, "인사말 복사 완료!");
+  });
+
+  var saveTimer = null;
+  noteInput.addEventListener("input", function () {
+    noteStatus.textContent = "저장 중...";
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(NOTE_KEY, noteInput.value);
+        noteStatus.textContent = noteInput.value.trim() ? "이 기기에 저장했어요." : "";
+      } catch (e) {
+        noteStatus.textContent = "저장 공간을 쓸 수 없는 화면이에요.";
+      }
+    }, 300);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
