@@ -493,6 +493,68 @@ footer {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* Music-box toggle: small translucent pill at the top-right of the night cover */
+.music-toggle {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 13px 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 246, 238, 0.28);
+  background: rgba(15, 27, 45, 0.44);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #faf6ee;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.86;
+  transition: background 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music-toggle:active { transform: scale(0.96); }
+
+.music-toggle:focus-visible {
+  outline: 2px solid #ebdcb8;
+  outline-offset: 2px;
+}
+
+.music-toggle.playing {
+  background: rgba(15, 27, 45, 0.58);
+  border-color: rgba(235, 220, 184, 0.5);
+  opacity: 1;
+}
+
+.music-icon {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.music-toggle.playing .music-icon {
+  color: #ebdcb8;
+  animation: notePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes notePulse {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.78; }
+  50% { transform: translateY(-2px) scale(1.14); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle.playing .music-icon { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -500,6 +562,9 @@ footer {
   <article class="letter-shell">
     <header class="hero">
       <img src="hero-sheep.jpg" alt="고요한 달빛과 별자리 아래 양쪽 귀에 빨간 리본을 단 하얀 뽀글뽀글 양 인형">
+      <button type="button" id="musicToggle" class="music-toggle" aria-pressed="false" aria-label="오르골 음악 켜기">
+        <span class="music-icon" aria-hidden="true">♪</span><span class="music-label">음악 켜기</span>
+      </button>
     </header>
     <div class="cover-caption">
       <p class="year-mark">2027 정미년 · 붉은 양의 해</p>
@@ -794,19 +859,280 @@ footer {
     ].join("\n");
   }
 
+  /* ---------- 오르골 음악 · 버튼 효과음 (Web Audio API, 외부 파일 0KB) ---------- */
+  var musicBtn = document.getElementById("musicToggle");
+  var musicIcon = musicBtn ? musicBtn.querySelector(".music-icon") : null;
+  var musicLabel = musicBtn ? musicBtn.querySelector(".music-label") : null;
+
+  var Sound = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, bgmGain = null, sfxGain = null;
+    var bgmOn = false, muted = false;
+    var bgmTimer = null, token = 0;
+    var liveSources = [];
+    var BGM_LEVEL = 0.12;
+    var SFX_LEVEL = 0.5;
+
+    // 음이름 → 주파수 (F 장조 · 오르골 음역)
+    var N = {
+      A3: 220.00, Bb3: 233.08, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, Bb5: 932.33,
+      C6: 1046.50, D6: 1174.66, E6: 1318.51, F6: 1396.91, G6: 1567.98, A6: 1760.00, C7: 2093.00
+    };
+
+    var BPM = 76;
+    var BEAT = 60 / BPM;
+    var BAR = BEAT * 3;
+    var BARS = 8;
+    var LOOP = BAR * BARS; // 약 18.9초 3/4 왈츠 자장가
+
+    // 반주: [베이스, 아르페지오 3음] — Fmaj7 · Dm · Bb · C · F · Am · Bb · C7
+    var CHORDS = [
+      ["F4", ["A4", "C5", "F5"]],
+      ["D4", ["F4", "A4", "D5"]],
+      ["Bb3", ["D4", "F4", "Bb4"]],
+      ["C4", ["E4", "G4", "C5"]],
+      ["F4", ["A4", "C5", "F5"]],
+      ["A3", ["C4", "E4", "A4"]],
+      ["Bb3", ["D4", "F4", "Bb4"]],
+      ["C4", ["E4", "G4", "Bb4"]]
+    ];
+
+    // 멜로디: 한 마디에 3박(박마다 한 음) — 별빛 아래 양 인형의 자장가
+    var MELODY = [
+      ["A5", "C6", "E6"],
+      ["D6", "C6", "A5"],
+      ["Bb5", "D6", "C6"],
+      ["C6", "G5", "E5"],
+      ["A5", "C6", "F6"],
+      ["E6", "C6", "A5"],
+      ["Bb5", "D6", "F6"],
+      ["E6", "C6", "Bb5"]
+    ];
+
+    // 아주 작은 별빛 장식: [마디, 박, 음, 세기]
+    var SPARKLES = [
+      [0, 2.5, "C7", 0.16],
+      [4, 2.5, "A6", 0.15],
+      [6, 2.5, "C7", 0.15]
+    ];
+
+    // 버튼 효과음: [시작(초), 음, 길이(초), 세기, 배음 밝기]
+    var CHIMES = {
+      warm:  [[0, "F5", 1.5, 0.40], [0.07, "A5", 1.5, 0.40], [0.14, "C6", 1.6, 0.42], [0.23, "E6", 1.9, 0.32]],
+      sharp: [[0, "C6", 0.55, 0.46], [0.11, "G6", 0.8, 0.50]],
+      fun:   [[0, "E6", 0.5, 0.40], [0.065, "G6", 0.5, 0.42], [0.13, "C7", 0.8, 0.42]],
+      copy:  [[0, "E6", 0.5, 0.44], [0.13, "A6", 1.1, 0.50]],
+      share: [[0, "F5", 1.3, 0.40], [0.045, "C6", 1.3, 0.36, 0.6]]
+    };
+
+    function ensureCtx() {
+      if (!AC) return null;
+      try {
+        if (!ctx) {
+          ctx = new AC();
+          var master = ctx.createGain();
+          master.gain.value = 1;
+          master.connect(ctx.destination);
+          bgmGain = ctx.createGain();
+          bgmGain.gain.value = 0.0001;
+          bgmGain.connect(master);
+          sfxGain = ctx.createGain();
+          sfxGain.gain.value = SFX_LEVEL;
+          sfxGain.connect(master);
+        }
+        if (ctx.state === "suspended") {
+          var p = ctx.resume();
+          if (p && p.catch) p.catch(function () {});
+        }
+        return ctx;
+      } catch (e) {
+        ctx = null;
+        return null;
+      }
+    }
+
+    // 오르골 한 음: sine 기본음 + 은은한 triangle 2배음(한 옥타브 위) + 부드러운 지수 감쇠
+    function boxNote(dest, freq, t, dur, peak, bright) {
+      if (!ctx || !freq) return;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(peak, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      g.connect(dest);
+
+      var o1 = ctx.createOscillator();
+      o1.type = "sine";
+      o1.frequency.setValueAtTime(freq, t);
+      o1.connect(g);
+
+      var b = (typeof bright === "number") ? bright : 1;
+      var g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.12 * b * peak, t);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.5);
+      g2.connect(dest);
+
+      var o2 = ctx.createOscillator();
+      o2.type = "triangle";
+      o2.frequency.setValueAtTime(freq * 2, t);
+      o2.connect(g2);
+
+      try {
+        o1.start(t); o1.stop(t + dur + 0.08);
+        o2.start(t); o2.stop(t + dur * 0.5 + 0.08);
+      } catch (e) {}
+      liveSources.push({ o: o1, end: t + dur + 0.1 });
+      liveSources.push({ o: o2, end: t + dur * 0.5 + 0.1 });
+    }
+
+    function pruneSources() {
+      if (!ctx) return;
+      var cutoff = ctx.currentTime - 0.5;
+      var keep = [];
+      for (var i = 0; i < liveSources.length; i++) {
+        if (liveSources[i].end > cutoff) keep.push(liveSources[i]);
+      }
+      liveSources = keep;
+    }
+
+    function scheduleLoop(startTime, myToken) {
+      if (!bgmOn || myToken !== token || !ctx) return;
+      var arpTimes = [0.5, 1.0, 1.5, 2.0, 2.5];
+      var arpIdx = [0, 1, 2, 1, 2];
+      for (var b = 0; b < BARS; b++) {
+        var barT = startTime + b * BAR;
+        var chord = CHORDS[b];
+        // 왈츠풍 아르페지오 (8분음표 다섯 번)
+        boxNote(bgmGain, N[chord[0]], barT, 2.7, 0.62, 0.7);
+        for (var i = 0; i < arpTimes.length; i++) {
+          boxNote(bgmGain, N[chord[1][arpIdx[i]]], barT + arpTimes[i] * BEAT, 1.55, 0.28, 0.8);
+        }
+        // 멜로디 (3박)
+        for (var j = 0; j < 3; j++) {
+          boxNote(bgmGain, N[MELODY[b][j]], barT + j * BEAT, (j === 2) ? 2.6 : 2.1, 0.52, 1);
+        }
+      }
+      // 별빛 장식
+      for (var s = 0; s < SPARKLES.length; s++) {
+        boxNote(bgmGain, N[SPARKLES[s][2]], startTime + SPARKLES[s][0] * BAR + SPARKLES[s][1] * BEAT, 0.9, SPARKLES[s][3], 1.4);
+      }
+      pruneSources();
+      var nextStart = startTime + LOOP;
+      var delayMs = Math.max(30, (nextStart - ctx.currentTime - 0.35) * 1000);
+      bgmTimer = setTimeout(function () {
+        if (bgmOn && myToken === token) scheduleLoop(nextStart, myToken);
+      }, delayMs);
+    }
+
+    function startBgm() {
+      var c = ensureCtx();
+      if (!c) return false;
+      bgmOn = true;
+      muted = false;
+      token++;
+      var myToken = token;
+      if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; }
+      var now = c.currentTime;
+      try {
+        bgmGain.gain.cancelScheduledValues(now);
+        bgmGain.gain.setValueAtTime(Math.max(bgmGain.gain.value, 0.0001), now);
+        bgmGain.gain.linearRampToValueAtTime(BGM_LEVEL, now + 1.1);
+      } catch (e) {}
+      scheduleLoop(now + 0.06, myToken);
+      return true;
+    }
+
+    function stopBgm() {
+      bgmOn = false;
+      token++;
+      if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; }
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      try {
+        bgmGain.gain.cancelScheduledValues(now);
+        bgmGain.gain.setValueAtTime(Math.max(bgmGain.gain.value, 0.0001), now);
+        bgmGain.gain.linearRampToValueAtTime(0.0001, now + 0.28);
+      } catch (e) {}
+      var list = liveSources;
+      liveSources = [];
+      for (var i = 0; i < list.length; i++) {
+        try { list[i].o.stop(now + 0.32); } catch (e) {}
+      }
+    }
+
+    function playChime(name) {
+      if (muted) return;
+      var c = ensureCtx();
+      if (!c) return;
+      var defs = CHIMES[name];
+      if (!defs) return;
+      var t0 = c.currentTime + 0.02;
+      for (var i = 0; i < defs.length; i++) {
+        boxNote(sfxGain, N[defs[i][1]], t0 + defs[i][0], defs[i][2], defs[i][3], defs[i][4]);
+      }
+    }
+
+    function setMuted(v) { muted = !!v; }
+
+    return {
+      supported: !!AC,
+      startBgm: startBgm,
+      stopBgm: stopBgm,
+      playChime: playChime,
+      setMuted: setMuted,
+      isBgmOn: function () { return bgmOn; },
+      isMuted: function () { return muted; }
+    };
+  })();
+
+  function updateMusicUI() {
+    if (!musicBtn) return;
+    var on = Sound.isBgmOn();
+    musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    musicBtn.setAttribute("aria-label", on ? "오르골 음악 끄기" : "오르골 음악 켜기");
+    if (musicIcon) musicIcon.textContent = on ? "♫" : "♪";
+    if (musicLabel) musicLabel.textContent = on ? "끄기" : "음악 켜기";
+    if (on) musicBtn.classList.add("playing");
+    else musicBtn.classList.remove("playing");
+  }
+
+  if (musicBtn) {
+    musicBtn.addEventListener("click", function () {
+      if (Sound.isBgmOn()) {
+        Sound.stopBgm();
+        Sound.setMuted(true);
+      } else {
+        var ok = Sound.startBgm();
+        if (!ok) showToast("이 브라우저에서는 소리를 낼 수 없어요.");
+      }
+      updateMusicUI();
+    });
+  }
+
+  // 카톡 등 다른 앱으로 넘어가면 음악이 뒤에서 흐르지 않도록 조용히 멈춥니다.
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && Sound.isBgmOn()) {
+      Sound.stopBgm();
+      updateMusicUI();
+    }
+  });
+
   moodBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       currentMood = btn.getAttribute("data-mood");
       try { localStorage.setItem(MOOD_KEY, currentMood); } catch (e) {}
       render();
+      Sound.playChime(currentMood === "warm" ? "warm" : (currentMood === "sharp" ? "sharp" : "fun"));
     });
   });
 
   copyPromptBtn.addEventListener("click", function () {
+    Sound.playChime("copy");
     tryCopyText(promptBox.textContent, promptBox, copyPromptBtn, "프롬프트 복사 완료!");
   });
 
   copyShareBtn.addEventListener("click", function () {
+    Sound.playChime("share");
     var shareText = buildShareText();
     shareTextEl.value = shareText;
     shareWrap.style.display = "block";
